@@ -14,16 +14,18 @@ export default function Home() {
       </div>
 
       {/* 화면 세로·가로 중앙 정렬 */}
-      <main className="flex min-h-dvh items-center justify-center px-4 py-10 sm:px-6">
+      {/* 화면 세로·가로 중앙 정렬. 모바일은 바깥 여백을 줄여 첫 화면에 다 들어오게 */}
+      <main className="flex min-h-dvh items-center justify-center px-4 py-4 sm:px-6 sm:py-10">
         {/* 테두리 컨테이너: 배경과 어울리는 따뜻한 베이지 선 + 은은한 반투명 면 */}
-        <div className="w-full max-w-md rounded-[2rem] border border-[#e8d2c0] bg-white/25 px-6 pb-8 pt-5 shadow-[0_20px_60px_-30px_rgba(150,90,50,0.35)] backdrop-blur-sm sm:px-8 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-[0_20px_60px_-30px_rgba(0,0,0,0.8)]">
-          <div className="flex justify-end">
+        <div className="relative w-full max-w-md rounded-[2rem] border border-[#e8d2c0] bg-white/25 px-6 pb-6 pt-7 shadow-[0_20px_60px_-30px_rgba(150,90,50,0.35)] backdrop-blur-sm sm:px-8 sm:pb-8 sm:pt-10 short:pb-5 short:pt-5 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-[0_20px_60px_-30px_rgba(0,0,0,0.8)]">
+          {/* 토글은 모서리에 띄워서 별도 줄을 차지하지 않게 */}
+          <div className="absolute right-4 top-4 sm:right-5 sm:top-5">
             <ThemeToggle />
           </div>
 
           <ProfileHeader name={profile.name} bio={profile.bio} image={profile.image} />
 
-          <ul className="mt-10 flex flex-col gap-4">
+          <ul className="mt-7 flex flex-col gap-3 sm:mt-10 sm:gap-4 short:mt-5 short:gap-2.5">
             {profile.links.map((link) => (
               <li key={link.id}>
                 <LinkCard link={link} />
@@ -31,7 +33,7 @@ export default function Home() {
             ))}
           </ul>
 
-          <footer className="mt-12 text-center text-xs tracking-wide text-stone-400 dark:text-stone-500">
+          <footer className="mt-8 text-center sm:mt-12 short:mt-5 text-xs tracking-wide text-stone-400 dark:text-stone-500">
             링크나무
           </footer>
         </div>
