@@ -21,8 +21,14 @@ export default function RootLayout({
     <html lang="ko" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Pretendard: 한글·영문이 함께 깔끔한 산세리프 (사용하는 글자만 내려받는 dynamic subset) */}
+        <link
+          rel="stylesheet"
+          crossOrigin="anonymous"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+        />
       </head>
-      <body className="bg-stone-50 text-stone-900 antialiased transition-colors dark:bg-stone-950 dark:text-stone-100">
+      <body className="bg-[#fdf8f2] text-stone-800 antialiased dark:bg-[#16110e] dark:text-stone-100">
         {children}
       </body>
     </html>

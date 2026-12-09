@@ -5,26 +5,37 @@ import { profile } from "@/data/profile";
 
 export default function Home() {
   return (
-    <main className="flex min-h-dvh items-center justify-center px-4 py-8">
-      <div className="w-full max-w-md rounded-3xl border-2 border-stone-300 bg-white/60 px-6 pb-8 pt-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/40">
-        <div className="flex justify-end">
-          <ThemeToggle />
-        </div>
-
-        <ProfileHeader name={profile.name} bio={profile.bio} image={profile.image} />
-
-        <ul className="mt-8 flex flex-col gap-3">
-          {profile.links.map((link) => (
-            <li key={link.id}>
-              <LinkCard link={link} />
-            </li>
-          ))}
-        </ul>
-
-        <footer className="mt-10 text-center text-xs text-stone-400 dark:text-stone-600">
-          링크나무
-        </footer>
+    <>
+      {/* 배경: 크림 → 연한 살구 그라데이션 + 글래스 카드 뒤로 비치는 은은한 빛 번짐 */}
+      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#fdf8f2] via-[#fcefe3] to-[#f9dcc8] dark:from-[#16110e] dark:via-[#1d1612] dark:to-[#2a1c15]" />
+        <div className="absolute -left-24 top-24 h-72 w-72 rounded-full bg-orange-200/60 blur-3xl dark:bg-orange-500/10" />
+        <div className="absolute -right-20 top-1/2 h-80 w-80 rounded-full bg-rose-200/50 blur-3xl dark:bg-rose-500/10" />
       </div>
-    </main>
+
+      {/* 화면 세로·가로 중앙 정렬 */}
+      <main className="flex min-h-dvh items-center justify-center px-4 py-10 sm:px-6">
+        {/* 테두리 컨테이너: 배경과 어울리는 따뜻한 베이지 선 + 은은한 반투명 면 */}
+        <div className="w-full max-w-md rounded-[2rem] border border-[#e8d2c0] bg-white/25 px-6 pb-8 pt-5 shadow-[0_20px_60px_-30px_rgba(150,90,50,0.35)] backdrop-blur-sm sm:px-8 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-[0_20px_60px_-30px_rgba(0,0,0,0.8)]">
+          <div className="flex justify-end">
+            <ThemeToggle />
+          </div>
+
+          <ProfileHeader name={profile.name} bio={profile.bio} image={profile.image} />
+
+          <ul className="mt-10 flex flex-col gap-4">
+            {profile.links.map((link) => (
+              <li key={link.id}>
+                <LinkCard link={link} />
+              </li>
+            ))}
+          </ul>
+
+          <footer className="mt-12 text-center text-xs tracking-wide text-stone-400 dark:text-stone-500">
+            링크나무
+          </footer>
+        </div>
+      </main>
+    </>
   );
 }

@@ -13,12 +13,12 @@ export type Profile = {
 };
 
 export const profile: Profile = {
-  name: "안규승",
-  bio: "세계 최강 바이브코더",
-  image: "",
+  name: "KS AHN",
+  bio: "풀스택 개발자 | 요즘에는 AI 개발에 관심이 많아요",
+  image: "/avatar.png",
   links: [
-    { id: "github", title: "GitHub", url: "https://github.com/" },
-    { id: "instagram", title: "Instagram", url: "https://instagram.com/" },
-    { id: "blog", title: "블로그", url: "https://velog.io/" },
+    { id: "github", title: "🧇 깃허브", url: "https://github.com/beeondie-hub" },
+    { id: "blog", title: "📝 블로그", url: "https://blog.naver.com/beeondie" },
+    { id: "email", title: "📧 이메일", url: "mailto:beeondie@gmail.com" },
   ],
 };
