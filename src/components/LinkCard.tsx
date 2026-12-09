@@ -2,33 +2,17 @@
 
 import type { LinkItem } from "@/data/profile";
 
-function recordClick(id: string) {
-  const body = JSON.stringify({ id });
-  // sendBeacon은 페이지를 떠나도 전송이 끊기지 않는다
-  if (navigator.sendBeacon?.("/api/click", new Blob([body], { type: "application/json" }))) {
-    return;
-  }
-  fetch("/api/click", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body,
-    keepalive: true,
-  }).catch(() => {});
-}
-
 type Props = {
   link: LinkItem;
   /** null이면 클릭 수를 집계·표시하지 않는 링크 */
   count: number | null;
-  /** 클릭이 기록될 때 화면의 숫자를 바로 올리기 위해 부모에게 알림 */
+  /** 클릭 기록은 부모(LinkList)가 서버에 보내고 숫자도 관리한다 */
   onClicked: (id: string) => void;
 };
 
 export default function LinkCard({ link, count, onClicked }: Props) {
   const handle = () => {
-    if (count === null) return;
-    recordClick(link.id);
-    onClicked(link.id);
+    if (count !== null) onClicked(link.id);
   };
 
   return (

@@ -20,12 +20,13 @@ export async function POST(request: Request) {
 
   try {
     const clicks = await getClicksCollection();
-    await clicks.updateOne(
+    // 올린 뒤의 값을 돌려줘서 화면이 DB에 실제 저장된 숫자를 보여주게 한다
+    const doc = await clicks.findOneAndUpdate(
       { _id: id },
       { $inc: { count: 1 }, $set: { updatedAt: new Date() } },
-      { upsert: true },
+      { upsert: true, returnDocument: "after" },
     );
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, count: doc?.count ?? 1 });
   } catch (err) {
     console.error("[click] 기록 실패:", err);
     return NextResponse.json({ error: "기록 실패" }, { status: 500 });
