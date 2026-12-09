@@ -2,7 +2,12 @@ export type LinkItem = {
   id: string;
   title: string;
   url: string;
+  /** false면 클릭 수를 집계·표시하지 않음 (기본: 집계) */
+  trackClicks?: boolean;
 };
+
+/** 클릭 수를 집계하는 링크인지 */
+export const isTracked = (link: LinkItem) => link.trackClicks !== false;
 
 export type Profile = {
   name: string;
@@ -19,6 +24,6 @@ export const profile: Profile = {
   links: [
     { id: "github", title: "🧇 깃허브", url: "https://github.com/beeondie-hub" },
     { id: "blog", title: "📝 블로그", url: "https://blog.naver.com/beeondie" },
-    { id: "email", title: "📧 이메일", url: "mailto:beeondie@gmail.com" },
+    { id: "email", title: "📧 이메일", url: "mailto:beeondie@gmail.com", trackClicks: false },
   ],
 };

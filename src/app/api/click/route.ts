@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { profile } from "@/data/profile";
+import { isTracked, profile } from "@/data/profile";
 import { getClicksCollection } from "@/lib/mongodb";
 
-const validIds = new Set(profile.links.map((l) => l.id));
+const validIds = new Set(profile.links.filter(isTracked).map((l) => l.id));
 
 // 링크 클릭 1회 기록: POST { id: "github" }
 export async function POST(request: Request) {
